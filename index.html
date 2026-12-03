@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f6f4ff" />
+    <meta name="description" content="Ритм — лёгкий и красивый планировщик привычек." />
+    <title>Ритм — трекер привычек</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#top" aria-label="Ритм — на главную">
+          <span class="brand-mark"><span></span><span></span><span></span></span>
+          <span>ритм<span class="brand-dot">.</span></span>
+        </a>
+
+        <p class="side-label">МЕНЮ</p>
+        <nav class="side-nav" aria-label="Основное меню">
+          <a class="nav-link active" href="#today"><span class="nav-icon">◷</span>Мой день</a>
+          <a class="nav-link" href="#week"><span class="nav-icon">▦</span>Моя неделя</a>
+        </nav>
+
+        <div class="sidebar-note">
+          <span class="note-sparkle">✳</span>
+          <p class="note-title">Не идеально.<br />Просто регулярно.</p>
+          <p class="note-copy">Маленький шаг сегодня — уже победа.</p>
+          <div class="note-doodle" aria-hidden="true">↗</div>
+        </div>
+        <div class="side-footer"><span class="footer-dot"></span> Твой личный ритм</div>
+      </aside>
+
+      <main class="main-content" id="top">
+        <header class="topbar">
+          <div class="mobile-brand"><span class="brand-mark"><span></span><span></span><span></span></span>ритм<span class="brand-dot">.</span></div>
+          <p class="top-date" id="headerDate"></p>
+          <button class="profile-button" aria-label="Профиль">✿</button>
+        </header>
+
+        <section class="welcome-row" id="today">
+          <div>
+            <p class="eyebrow"><span class="sun-icon">✦</span> ТВОЁ ПРОСТРАНСТВО ДЛЯ РОСТА</p>
+            <h1>Привет! <span class="wave">👋</span><br /><span class="title-light">Создаём ритм,</span> а не гонку.</h1>
+            <p class="welcome-copy">Каждая привычка — это маленькое обещание себе.<br class="desktop-break" /> Какое выполним сегодня?</p>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="art-sun"></div><div class="art-blob"></div>
+            <div class="art-leaf leaf-one">✦</div><div class="art-leaf leaf-two">✳</div>
+            <div class="art-card"><span>твой темп</span><strong>∞</strong><small>без спешки</small></div>
+            <div class="art-spark spark-one">✧</div><div class="art-spark spark-two">✦</div>
+          </div>
+        </section>
+
+        <section class="stats-grid" aria-label="Статистика за сегодня">
+          <article class="stat-card stat-lilac">
+            <div class="stat-top"><span class="stat-icon">◷</span><span class="stat-label">НА СЕГОДНЯ</span></div>
+            <div class="stat-number"><span id="totalToday">0</span><small> привычек</small></div>
+            <div class="stat-foot">Твой список на день</div>
+          </article>
+          <article class="stat-card stat-mint">
+            <div class="stat-top"><span class="stat-icon">✓</span><span class="stat-label">УЖЕ СДЕЛАНО</span></div>
+            <div class="stat-number"><span id="doneToday">0</span><small> из <span id="totalSmall">0</span></small></div>
+            <div class="stat-foot" id="doneMessage">Начни с одного шага</div>
+          </article>
+          <article class="stat-card stat-peach">
+            <div class="stat-top"><span class="stat-icon">♨</span><span class="stat-label">ТВОЯ СЕРИЯ</span></div>
+            <div class="stat-number"><span id="streakCount">0</span><small> дней</small></div>
+            <div class="stat-foot">Продолжай в своём темпе</div>
+          </article>
+        </section>
+
+        <div class="section-heading">
+          <div><p class="eyebrow section-eyebrow">ТВОЙ ПЛАН</p><h2>Привычки на сегодня <span class="tiny-flower">✿</span></h2></div>
+          <button class="add-button" id="openModal"><span>＋</span> Новая привычка</button>
+        </div>
+
+        <section class="content-grid">
+          <div class="habit-panel">
+            <div class="panel-heading">
+              <div class="filter-tabs" role="group" aria-label="Фильтр привычек">
+                <button class="filter-tab selected" data-filter="all">Все <span id="allCount">0</span></button>
+                <button class="filter-tab" data-filter="todo">В процессе</button>
+                <button class="filter-tab" data-filter="done">Готово</button>
+              </div>
+              <span class="today-label" id="todayLabel"></span>
+            </div>
+            <div class="habit-list" id="habitList"></div>
+            <div class="empty-state hidden" id="emptyState">
+              <span class="empty-illustration">🌱</span><h3>Место для новой привычки</h3>
+              <p>Начни с маленького действия, которое хочется повторять.</p>
+              <button class="text-button" id="emptyAdd">＋ Добавить привычку</button>
+            </div>
+            <div class="panel-bottom"><span class="tiny-star">✦</span> Не пропустила день? Ничего страшного — продолжай сегодня.</div>
+          </div>
+
+          <aside class="week-column" id="week">
+            <article class="week-card">
+              <div class="week-card-title"><div><p class="eyebrow">ТВОЙ ПРОГРЕСС</p><h3>Эта неделя</h3></div><span class="week-icon">↗</span></div>
+              <div class="week-chart" id="weekChart" aria-label="Отметки привычек за неделю"></div>
+              <div class="week-legend"><span><i class="legend-done"></i> Выполнено</span><span><i class="legend-empty"></i> Впереди</span></div>
+              <div class="week-summary"><span>Всего отметок</span><strong id="weekTotal">0</strong></div>
+            </article>
+            <article class="quote-card">
+              <span class="quote-mark">“</span>
+              <p>Ты не обязана видеть всю лестницу. Просто сделай первый шаг.</p>
+              <span class="quote-by">— МАРТИН ЛЮТЕР КИНГ</span>
+              <span class="quote-flower" aria-hidden="true">✿</span>
+            </article>
+          </aside>
+        </section>
+        <footer class="page-footer">Сделано с заботой о тебе <span>♡</span></footer>
+      </main>
+    </div>
+
+    <div class="modal-backdrop hidden" id="modalBackdrop" role="presentation">
+      <section class="habit-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-heading"><div><p class="eyebrow">МАЛЕНЬКИЙ ШАГ</p><h2 id="modalTitle">Новая привычка</h2></div><button class="close-button" id="closeModal" aria-label="Закрыть">×</button></div>
+        <form id="habitForm">
+          <label class="field-label" for="habitName">Как назовём привычку?</label>
+          <input class="text-input" id="habitName" name="name" maxlength="42" placeholder="Например, читать 10 минут" required />
+          <div class="form-row">
+            <div class="form-field"><label class="field-label" for="habitEmoji">Выбери значок</label><select class="text-input emoji-select" id="habitEmoji" name="emoji"><option>📚</option><option>💧</option><option>🧘</option><option>🚶</option><option>✍️</option><option>🎨</option><option>🌿</option><option>💤</option><option>🎧</option><option>⭐</option></select></div>
+            <div class="form-field"><label class="field-label" for="habitTime">Когда удобно?</label><select class="text-input" id="habitTime" name="time"><option>Утро</option><option>День</option><option>Вечер</option><option>Когда получится</option></select></div>
+          </div>
+          <p class="field-label days-label">В какие дни?</p>
+          <div class="weekday-picker" role="group" aria-label="Дни недели">
+            <label><input type="checkbox" name="days" value="1" checked /><span>Пн</span></label><label><input type="checkbox" name="days" value="2" checked /><span>Вт</span></label><label><input type="checkbox" name="days" value="3" checked /><span>Ср</span></label><label><input type="checkbox" name="days" value="4" checked /><span>Чт</span></label><label><input type="checkbox" name="days" value="5" checked /><span>Пт</span></label><label><input type="checkbox" name="days" value="6" /><span>Сб</span></label><label><input type="checkbox" name="days" value="0" /><span>Вс</span></label>
+          </div>
+          <button class="save-button" type="submit">Добавить в мой день <span>→</span></button>
+        </form>
+      </section>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
